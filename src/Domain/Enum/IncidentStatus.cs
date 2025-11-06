@@ -4,5 +4,7 @@ public enum IncidentStatus
 {
     Pending,
     Accepted,
-    Rejected
+    Rejected,
+    Analyzed,
+    Unanalyzable
 }

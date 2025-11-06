@@ -13,9 +13,9 @@ public class IncidentService : IIncidentService
 {
     private readonly IIncidentRepository _repository;
     private readonly ILogger<IncidentService> _logger;
-    private readonly FirebaseService _firebaseService;
+    private readonly IFirebaseService _firebaseService;
 
-    public IncidentService(IIncidentRepository repository, ILogger<IncidentService> logger, FirebaseService firebaseService)
+    public IncidentService(IIncidentRepository repository, ILogger<IncidentService> logger, IFirebaseService firebaseService)
     {
         _repository = repository;
         _logger = logger;

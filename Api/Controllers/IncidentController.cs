@@ -1,3 +1,4 @@
+using Application.DTOs;
 using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
 using Application.RequestModel;
@@ -8,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 [ApiController]
 [Route("incidents")]
-public class IncidentController(IIncidentService incidentService, ILogger<IncidentController> logger)
+public class IncidentController(IIncidentService incidentService, ILogger<IncidentController> logger, IAnalyzedIncidentService analyzedIncidentService)
     : Controller
 {
     private readonly ILogger<IncidentController> _logger = logger;
@@ -41,5 +42,19 @@ public class IncidentController(IIncidentService incidentService, ILogger<Incide
     {
         var result = await incidentService.GetIncidentById(incidentId);
         return Ok(result);
+    }
+
+    [HttpPost("{incidentId:guid}/analyze")]
+    public async Task<IActionResult> AnalyzeIncident(Guid incidentId)
+    {
+        var response = await analyzedIncidentService.AnalyzeIncident(incidentId);
+        return Ok(response);
+    }
+    
+    [HttpPost("/analyzed")]
+    public async Task<IActionResult> AnalyzedIncident([FromBody] AnalyzedIncidentDTO request)
+    {
+        await analyzedIncidentService.AnalyzedIncident(request);
+        return Ok();
     }
 }

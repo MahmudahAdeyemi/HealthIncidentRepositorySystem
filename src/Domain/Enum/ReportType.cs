@@ -4,5 +4,6 @@ public enum ReportType
 {
     Audio,
     Video,
-    Text
+    Text,
+    Image
 }

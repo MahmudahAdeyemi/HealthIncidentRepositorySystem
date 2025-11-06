@@ -1,3 +1,4 @@
+using Application.Interfaces.Services;
 using Domain.Enum;
 using FirebaseAdmin;
 using FirebaseAdmin.Messaging;
@@ -6,7 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Application.Service;
 
-public class FirebaseService
+public class FirebaseService : IFirebaseService
 {
     private readonly ILogger<FirebaseService> _logger;
     public FirebaseService(ILogger<FirebaseService> logger)
